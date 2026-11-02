@@ -7,10 +7,8 @@ Many people are concerned about their privacy online. Therefore, people may want
 
 ## How It Works
 
-The program gives the user options of encoding a message in Caesar cipher, or decoding a message using either a shift or by brute force.
-
-![System diagram](/Cipher-Solver/CipherSolver.drawio.png
-)
+The program gives the user options of encoding a message in Caesar cipher, or decoding a message using either a shift or by brute force.)
+![System diagram](CipherSolver.drawio.png)
 
 ## Tech Stack
 
@@ -20,13 +18,13 @@ The program gives the user options of encoding a message in Caesar cipher, or de
 
 ## Setup
 
-git clone https://github.com/tejbho/Cipher-Solver
-cd Cipher-Solver
+- git clone https://github.com/tejbho/Cipher-Solver
+- cd Cipher-Solver
 
 ## Usage
 
-javac Main.java CaesarCipher.java CipherSolver.java
-Java Main
+- javac Main.java CaesarCipher.java CipherSolver.java
+- Java Main
 
 ## Roadmap
 
