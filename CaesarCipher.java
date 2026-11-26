@@ -18,4 +18,8 @@ public class CaesarCipher {
 
         return result;
     }
+
+    public static String decrypt(String text, int shift) {
+        return encrypt(text, 26 - Math.floorMod(shift, 26));
+    }
 }
