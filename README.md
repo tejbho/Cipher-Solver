@@ -31,6 +31,8 @@ The program gives the user options of encoding a message in Caesar cipher, or de
 - Add error messages
 - Ask user whether to continue after finishing
 - Testing for edge-cases
+- Create GUI
+- Add more options for ciphers
 
 ## Author
 
