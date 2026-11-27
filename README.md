@@ -28,9 +28,7 @@ The program gives the user options of encoding a message in Caesar cipher, or de
 
 ## Roadmap
 
-- Add error messages
-- Ask user whether to continue after finishing
-- Testing for edge-cases
+- Add input validation (COMPLETED)
 - Create GUI
 - Add more options for ciphers
 
