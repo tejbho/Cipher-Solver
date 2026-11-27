@@ -20,17 +20,50 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.println("Encryption selected.");
+                    System.out.print("Enter message: ");
+                    String message = scanner.nextLine();
+
+                    System.out.print("Enter shift: ");
+                    int shift = scanner.nextInt();
+                    scanner.nextLine();
+
+                    String encrypted = CaesarCipher.encrypt(message, shift);
+
+                    System.out.println("Encrypted message: " + encrypted);
                     break;
+
                 case 2:
-                    System.out.println("Decryption selected.");
+                    System.out.print("Enter encrypted message: ");
+                    String encryptedMessage = scanner.nextLine();
+
+                    System.out.print("Enter shift: ");
+                    int decryptShift = scanner.nextInt();
+                    scanner.nextLine();
+
+                    String decrypted = CaesarCipher.decrypt(
+                            encryptedMessage, decryptShift);
+
+                    System.out.println("Decrypted message: " + decrypted);
                     break;
+
                 case 3:
-                    System.out.println("Cipher breaking selected.");
+                    System.out.print("Enter encrypted message: ");
+                    String cipherText = scanner.nextLine();
+
+                    String[] results = CipherSolver.solve(cipherText);
+
+                    System.out.println("\nPossible decryptions:");
+
+                    for (int i = 0; i < results.length; i++) {
+                        System.out.println("Shift " + i + ": " + results[i]);
+                    }
+
                     break;
+
                 case 4:
                     System.out.println("Exiting CipherBreaker.");
                     break;
+
                 default:
                     System.out.println("Invalid choice. Try again.");
             }
