@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int choice = 0;
@@ -13,19 +14,14 @@ public class Main {
             System.out.println("2. Decrypt Message");
             System.out.println("3. Break Caesar Cipher");
             System.out.println("4. Exit");
-            System.out.print("Enter your choice: ");
 
-            choice = scanner.nextInt();
-            scanner.nextLine();
+            choice = readInt(scanner, "Enter your choice: ");
 
             switch (choice) {
                 case 1:
-                    System.out.print("Enter message: ");
-                    String message = scanner.nextLine();
+                    String message = readMessage(scanner, "Enter message: ");
 
-                    System.out.print("Enter shift: ");
-                    int shift = scanner.nextInt();
-                    scanner.nextLine();
+                    int shift = readInt(scanner, "Enter shift: ");
 
                     String encrypted = CaesarCipher.encrypt(message, shift);
 
@@ -33,12 +29,10 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.print("Enter encrypted message: ");
-                    String encryptedMessage = scanner.nextLine();
+                    String encryptedMessage = readMessage(
+                            scanner, "Enter encrypted message: ");
 
-                    System.out.print("Enter shift: ");
-                    int decryptShift = scanner.nextInt();
-                    scanner.nextLine();
+                    int decryptShift = readInt(scanner, "Enter shift: ");
 
                     String decrypted = CaesarCipher.decrypt(
                             encryptedMessage, decryptShift);
@@ -47,8 +41,8 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.print("Enter encrypted message: ");
-                    String cipherText = scanner.nextLine();
+                    String cipherText = readMessage(
+                            scanner, "Enter encrypted message: ");
 
                     String[] results = CipherSolver.solve(cipherText);
 
@@ -70,5 +64,33 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    public static int readInt(Scanner scanner, String prompt) {
+        System.out.print(prompt);
+
+        while (!scanner.hasNextInt()) {
+            System.out.println("Invalid input. Please enter an integer.");
+            scanner.nextLine();
+            System.out.print(prompt);
+        }
+
+        int number = scanner.nextInt();
+        scanner.nextLine();
+
+        return number;
+    }
+
+    public static String readMessage(Scanner scanner, String prompt) {
+        System.out.print(prompt);
+        String message = scanner.nextLine();
+
+        while (message.trim().isEmpty()) {
+            System.out.println("Message cannot be empty.");
+            System.out.print(prompt);
+            message = scanner.nextLine();
+        }
+
+        return message;
     }
 }
